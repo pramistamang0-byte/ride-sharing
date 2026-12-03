@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RideTogether Nepal</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">RideTogether</a>
+    <nav>
+      <a href="rides.html" class="on" data-i18n="nav_find">Find a ride</a>
+      <a href="post-ride.html" data-i18n="nav_offer">Offer a ride</a>
+      <button class="lang" id="langBtn">नेपाली</button>
+    </nav>
+  </header>
+  <main>
+    <h2 data-i18n="available"></h2>
+    <form class="panel search" id="filterForm">
+      <div><label for="from" data-i18n="from"></label><input id="from" list="placeList" autocomplete="off"></div>
+      <div><label for="to" data-i18n="to"></label><input id="to" list="placeList" autocomplete="off"></div>
+      <div><label for="date" data-i18n="date"></label><input id="date" type="date"></div>
+      <button type="submit" data-i18n="filter"></button>
+    </form>
+    <datalist id="placeList"></datalist>
+    <div id="map"></div>
+    <div class="route-info" id="routeInfo" role="status"></div>
+    <div class="panel" id="list"></div>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/places.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/rides.js"></script>
+</body>
+</html>

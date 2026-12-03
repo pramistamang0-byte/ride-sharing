@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RideTogether Nepal</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">RideTogether</a>
+    <nav>
+      <a href="rides.html" data-i18n="nav_find">Find a ride</a>
+      <a href="post-ride.html" data-i18n="nav_offer">Offer a ride</a>
+      <button class="lang" id="langBtn">नेपाली</button>
+    </nav>
+  </header>
+  <main>
+    <h1 data-i18n-html="hero_h1">Going the same way?<br>Share the seat.</h1>
+    <p class="lead" data-i18n="hero_lead"></p>
+
+    <form class="panel search" id="searchForm">
+      <div><label for="from" data-i18n="from"></label><input id="from" list="placeList" data-i18n-ph="from_ph" autocomplete="off"></div>
+      <div><label for="to" data-i18n="to"></label><input id="to" list="placeList" data-i18n-ph="to_ph" autocomplete="off"></div>
+      <div><label for="date" data-i18n="date"></label><input id="date" type="date"></div>
+      <button type="submit" data-i18n="search"></button>
+    </form>
+    <datalist id="placeList"></datalist>
+
+    <div id="map" class="tall"></div>
+    <p class="map-hint" data-i18n="map_hint"></p>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/places.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/map.js"></script>
+  <script>
+    const fromEl = document.getElementById("from"), toEl = document.getElementById("to");
+    const map = createMap("map");
+
+    // One marker per city; tapping fills "from", then "to"
+    const markers = PLACES.map(p => {
+      const m = L.circleMarker([p.lat, p.lng], { radius: 8, color: "#003893", weight: 2, fillColor: "#dc143c", fillOpacity: 0.9 }).addTo(map);
+      m.on("click", () => {
+        if (!fromEl.value || (fromEl.value && toEl.value)) { fromEl.value = p.en; toEl.value = ""; }
+        else { toEl.value = p.en; }
+      });
+      return { m, p };
+    });
+    function labelMarkers() { markers.forEach(({ m, p }) => m.bindTooltip(lang === "ne" ? p.ne : p.en)); }
+    document.addEventListener("langchange", labelMarkers);
+
+    document.getElementById("searchForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const q = new URLSearchParams({ from: fromEl.value.trim(), to: toEl.value.trim(), date: document.getElementById("date").value });
+      location.href = "rides.html?" + q.toString();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RideTogether Nepal</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">RideTogether</a>
+    <nav>
+      <a href="rides.html" data-i18n="nav_find">Find a ride</a>
+      <a href="post-ride.html" class="on" data-i18n="nav_offer">Offer a ride</a>
+      <button class="lang" id="langBtn">नेपाली</button>
+    </nav>
+  </header>
+  <main>
+    <h2 data-i18n="offer_title"></h2>
+    <form class="panel form-grid" id="rideForm">
+      <div><label for="driver" data-i18n="name"></label><input id="driver" required></div>
+      <div>
+        <label for="phone" data-i18n="phone"></label>
+        <input id="phone" type="tel" inputmode="numeric" maxlength="10" pattern="9[78][0-9]{8}" required placeholder="98XXXXXXXX">
+        <div class="hint" data-i18n="phone_hint"></div>
+      </div>
+      <div><label for="from" data-i18n="from"></label><input id="from" list="placeList" required autocomplete="off"></div>
+      <div><label for="to" data-i18n="to"></label><input id="to" list="placeList" required autocomplete="off"></div>
+      <div><label for="date" data-i18n="date"></label><input id="date" type="date" required></div>
+      <div><label for="time" data-i18n="time"></label><input id="time" type="time" required></div>
+      <div>
+        <label for="vehicle" data-i18n="vehicle"></label>
+        <select id="vehicle">
+          <option value="bike" data-i18n="v_bike"></option>
+          <option value="car" selected data-i18n="v_car"></option>
+          <option value="jeep" data-i18n="v_jeep"></option>
+          <option value="micro" data-i18n="v_micro"></option>
+        </select>
+      </div>
+      <div><label for="pickup" data-i18n="pickup"></label><input id="pickup" list="pickupList" data-i18n-ph="pickup_ph" autocomplete="off"></div>
+      <div><label for="seats" data-i18n="seats"></label><input id="seats" type="number" min="1" max="3" value="3" required></div>
+      <div><label for="price" data-i18n="price"></label><input id="price" type="number" min="0" step="10" value="500" required></div>
+      <div class="full">
+        <button type="submit" id="submitBtn" data-i18n="post"></button>
+        <span class="msg" id="msg" role="status"></span>
+      </div>
+    </form>
+    <datalist id="placeList"></datalist>
+    <datalist id="pickupList"></datalist>
+    <div id="map"></div>
+    <div class="route-info" id="routeInfo" role="status"></div>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/places.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/post.js"></script>
+</body>
+</html>
